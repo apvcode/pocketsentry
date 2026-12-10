@@ -26,6 +26,9 @@ import (
 	"sync/atomic"
 	"syscall"
 	"time"
+	// Embed the IANA timezone database so --display-timezone resolves on hosts
+	// without system tzdata (Windows, minimal Alpine images).
+	_ "time/tzdata"
 
 	"github.com/pocketsentry/pocketsentry/ebpf"
 	"github.com/pocketsentry/pocketsentry/internal/container"
@@ -904,7 +907,7 @@ func queryEventByID(id string) (*models.EventDetail, error) {
 			if len(bcArray) > 0 {
 				ev.HasBreadcrumbs = true
 				for _, bc := range bcArray {
-					ts := helpers.ParseSentryTimestamp(bc.Timestamp).Format("15:04:05")
+					ts := helpers.ParseSentryTimestamp(bc.Timestamp).In(helpers.DisplayLocation()).Format("15:04:05")
 					if bc.Level == "" {
 						bc.Level = "info"
 					}
@@ -1271,6 +1274,7 @@ func latencyAnalyticsHandler(w http.ResponseWriter, r *http.Request) {
 
 	type BucketStats struct {
 		Bucket string  `json:"bucket"`
+		Label  string  `json:"label"`
 		P50    float64 `json:"p50"`
 		P90    float64 `json:"p90"`
 		P99    float64 `json:"p99"`
@@ -1298,6 +1302,7 @@ func latencyAnalyticsHandler(w http.ResponseWriter, r *http.Request) {
 
 		results = append(results, BucketStats{
 			Bucket: bucket,
+			Label:  formatBucketLabel(bucket),
 			P50:    getPercentile(0.50),
 			P90:    getPercentile(0.90),
 			P99:    getPercentile(0.99),
@@ -1311,6 +1316,17 @@ func latencyAnalyticsHandler(w http.ResponseWriter, r *http.Request) {
 
 	w.Header().Set("Content-Type", "application/json")
 	_ = json.NewEncoder(w).Encode(results)
+}
+
+// formatBucketLabel converts a UTC hour bucket produced by SQLite
+// ("2006-01-02 15:04:05") into an "HH:MM" label in the display timezone.
+// Unparsable buckets are returned unchanged.
+func formatBucketLabel(bucket string) string {
+	t, err := time.ParseInLocation("2006-01-02 15:04:05", bucket, time.UTC)
+	if err != nil {
+		return bucket
+	}
+	return t.In(helpers.DisplayLocation()).Format("15:04")
 }
 
 // traceHandler renders the waterfall trace for a specific transaction ID.
@@ -3021,6 +3037,7 @@ func main() {
 	flagTgToken := flag.String("tg-token", "", "Telegram Bot Token for error notifications")
 	flagTgChatID := flag.String("tg-chat-id", "", "Telegram Chat ID for error notifications")
 	flagEnableEBPF := flag.Bool("enable-ebpf", false, "Enable the eBPF agent for zero-config HTTP 500 tracing (requires root)")
+	displayTZ := flag.String("display-timezone", "", "Timezone used to render dashboard timestamps (IANA name, e.g. Asia/Shanghai; empty = server timezone)")
 	flag.Parse()
 
 	if *versionFlag || *versionFlagShort {
@@ -3038,6 +3055,12 @@ func main() {
 	}
 	if envDB := os.Getenv("DB_PATH"); envDB != "" && !isFlagPassed("db") {
 		*dbPath = envDB
+	}
+	if envTZ := os.Getenv("POCKETSENTRY_DISPLAY_TZ"); envTZ != "" && !isFlagPassed("display-timezone") {
+		*displayTZ = envTZ
+	}
+	if err := helpers.SetDisplayTimezone(*displayTZ); err != nil {
+		log.Fatalf("Invalid display timezone: %v", err)
 	}
 
 	middleware.AdminUser = *flagUser

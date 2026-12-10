@@ -89,10 +89,7 @@
                     dataLabels: { enabled: false },
                     stroke: { curve: 'smooth', width: 2 },
                     xaxis: {
-                        categories: data.map(d => {
-                            const date = new Date(d.bucket);
-                            return date.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
-                        }),
+                        categories: data.map(d => d.label),
                         labels: { style: { colors: '#9ca3af' } },
                         axisBorder: { show: false },
                         axisTicks: { show: false }

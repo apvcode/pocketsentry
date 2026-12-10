@@ -56,10 +56,47 @@ func TestHumanBytes(t *testing.T) {
 
 func TestFormatTimestamp(t *testing.T) {
 	raw := "2026-06-09T14:12:23Z"
-	expected := "2026-06-09 14:12:23"
-	res := FormatTimestamp(raw)
-	if res != expected {
-		t.Errorf("FormatTimestamp(%q) = %q, want %q", raw, res, expected)
+
+	// Pin the display timezone so the assertions do not depend on the host.
+	if err := SetDisplayTimezone("UTC"); err != nil {
+		t.Fatalf("SetDisplayTimezone(UTC): %v", err)
+	}
+	t.Cleanup(func() { _ = SetDisplayTimezone("") })
+
+	if res := FormatTimestamp(raw); res != "2026-06-09 14:12:23" {
+		t.Errorf("FormatTimestamp(%q) = %q, want %q", raw, res, "2026-06-09 14:12:23")
+	}
+
+	displayLoc.Store(time.FixedZone("UTC+8", 8*3600))
+	if res := FormatTimestamp(raw); res != "2026-06-09 22:12:23" {
+		t.Errorf("FormatTimestamp(%q) = %q, want %q", raw, res, "2026-06-09 22:12:23")
+	}
+
+	// Values that are not RFC3339 are returned unchanged.
+	if res := FormatTimestamp("not-a-timestamp"); res != "not-a-timestamp" {
+		t.Errorf("FormatTimestamp(%q) = %q, want it unchanged", "not-a-timestamp", res)
+	}
+}
+
+func TestSetDisplayTimezone(t *testing.T) {
+	t.Cleanup(func() { _ = SetDisplayTimezone("") })
+
+	if err := SetDisplayTimezone(""); err != nil {
+		t.Fatalf(`SetDisplayTimezone(""): %v`, err)
+	}
+	if DisplayLocation() != time.Local {
+		t.Errorf("empty name should keep the server timezone, got %v", DisplayLocation())
+	}
+
+	if err := SetDisplayTimezone("UTC"); err != nil {
+		t.Fatalf("SetDisplayTimezone(UTC): %v", err)
+	}
+	if DisplayLocation() != time.UTC {
+		t.Errorf("DisplayLocation() = %v, want UTC", DisplayLocation())
+	}
+
+	if err := SetDisplayTimezone("Not/AZone"); err == nil {
+		t.Error("SetDisplayTimezone should reject an unknown timezone name")
 	}
 }
 

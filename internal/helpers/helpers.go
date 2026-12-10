@@ -3,6 +3,8 @@ package helpers
 import (
 	"crypto/rand"
 	"fmt"
+	"strings"
+	"sync/atomic"
 	"time"
 )
 
@@ -25,14 +27,46 @@ func Truncate(s string, n int) string {
 	return s[:n] + "…"
 }
 
+// displayLoc is the timezone used to render timestamps in the dashboard.
+// It defaults to the server's local timezone and can be overridden at startup
+// through SetDisplayTimezone.
+var displayLoc atomic.Pointer[time.Location]
+
+func init() {
+	displayLoc.Store(time.Local)
+}
+
+// DisplayLocation returns the timezone currently used to render timestamps.
+func DisplayLocation() *time.Location {
+	return displayLoc.Load()
+}
+
+// SetDisplayTimezone sets the timezone used to render timestamps in the
+// dashboard. An empty name keeps the server's local timezone; any other value
+// must be an IANA location name such as "Asia/Shanghai".
+func SetDisplayTimezone(name string) error {
+	name = strings.TrimSpace(name)
+	if name == "" {
+		displayLoc.Store(time.Local)
+		return nil
+	}
+	loc, err := time.LoadLocation(name)
+	if err != nil {
+		return fmt.Errorf("load timezone %q: %w", name, err)
+	}
+	displayLoc.Store(loc)
+	return nil
+}
+
 // FormatTimestamp converts an RFC3339 timestamp into a shorter, more readable
-// format for the dashboard (e.g. "2026-06-09 14:12:23").
+// format for the dashboard (e.g. "2026-06-09 14:12:23"), rendered in the
+// display timezone. Values that are not RFC3339 are returned unchanged.
 func FormatTimestamp(raw string) string {
 	t, err := time.Parse(time.RFC3339, raw)
 	if err != nil {
 		return raw
 	}
-	return t.Format("2006-01-02 15:04:05")
+	return t.In(DisplayLocation()).Format("2006-01-02 15:04:05")
 }
 
 // HumanBytes formats byte counts into human-readable strings (KB, MB, GB, etc.).
