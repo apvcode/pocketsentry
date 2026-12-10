@@ -2,47 +2,47 @@
     <div class="flex items-center justify-between shrink-0">
         <div>
             <h2 class="text-xl font-bold text-white flex items-center gap-2">
-                Application Logs 
+                {{t `Application Logs`}} 
                 <span id="live-tail-badge" class="text-xs bg-gray-700 text-gray-400 px-2 py-0.5 rounded font-mono flex items-center gap-1.5">
                     <span id="live-indicator" class="w-2 h-2 rounded-full bg-gray-500"></span>
-                    <span id="live-text">Static</span>
+                    <span id="live-text">{{t `Static`}}</span>
                 </span>
             </h2>
-            <p class="text-sm text-gray-400 mt-1">Centralized log aggregation & real-time streaming for your applications.</p>
+            <p class="text-sm text-gray-400 mt-1">{{t `Centralized log aggregation & real-time streaming for your applications.`}}</p>
         </div>
         <div class="flex items-center gap-2">
             <button id="live-tail-btn" onclick="toggleLiveTail()" class="text-xs px-3 py-2 rounded-lg font-medium transition-all flex items-center gap-1.5 bg-gray-800 hover:bg-gray-700 text-gray-300 border border-gray-700">
                 <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
-                <span>Live Tail</span>
+                <span>{{t `Live Tail`}}</span>
             </button>
         </div>
     </div>
 
     <!-- Filters -->
     <div class="flex items-center gap-3 shrink-0">
-        <input type="search" id="log-search-input" name="search" placeholder="Search logs (e.g. timeout, connection refused)..." 
+        <input type="search" id="log-search-input" name="search" placeholder="{{t `Search logs (e.g. timeout, connection refused)...`}}" 
                class="flex-1 bg-gray-800 border border-gray-700 text-gray-300 text-sm rounded-lg focus:ring-brand-500 focus:border-brand-500 block p-2.5 outline-none font-mono"
                oninput="debounceLogSearch()">
         
         <select id="log-level-filter" name="level" class="bg-gray-800 border border-gray-700 text-gray-300 text-sm rounded-lg focus:ring-brand-500 focus:border-brand-500 block p-2.5 outline-none" onchange="onFilterChange()">
-            <option value="All">All Levels</option>
-            <option value="info">Info</option>
-            <option value="warning">Warning</option>
-            <option value="error">Error</option>
-            <option value="debug">Debug</option>
+            <option value="All">{{t `All Levels`}}</option>
+            <option value="info">{{t `Info`}}</option>
+            <option value="warning">{{t `Warning`}}</option>
+            <option value="error">{{t `Error`}}</option>
+            <option value="debug">{{t `Debug`}}</option>
         </select>
 
         <select id="log-source-filter" name="source" class="bg-gray-800 border border-gray-700 text-gray-300 text-sm rounded-lg focus:ring-brand-500 focus:border-brand-500 block p-2.5 outline-none w-48" onchange="onFilterChange()">
-            <option value="">All Sources</option>
-            <option value="app">App</option>
-            <option value="worker">Worker</option>
-            <option value="db">DB</option>
-            <option value="otlp">OTLP</option>
+            <option value="">{{t `All Sources`}}</option>
+            <option value="app">{{t `App`}}</option>
+            <option value="worker">{{t `Worker`}}</option>
+            <option value="db">{{t `DB`}}</option>
+            <option value="otlp">{{t `OTLP`}}</option>
         </select>
 
         <button onclick="fetchLogs()" class="text-sm bg-gray-800 hover:bg-gray-700 text-white px-4 py-2.5 rounded-lg transition-colors flex items-center gap-2 border border-gray-700">
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
-            Refresh
+            {{t `Refresh`}}
         </button>
     </div>
 
@@ -50,17 +50,17 @@
     <div class="glass-card rounded-2xl border border-gray-700/50 shadow-xl overflow-hidden flex-1 relative flex flex-col">
         <!-- Header row -->
         <div class="flex items-center text-xs font-semibold text-gray-500 uppercase tracking-wider bg-gray-900/80 border-b border-gray-800 px-4 py-3 shrink-0">
-            <div class="w-48">Timestamp</div>
-            <div class="w-24">Level</div>
-            <div class="w-32">Source</div>
-            <div class="flex-1">Message</div>
+            <div class="w-48">{{t `Timestamp`}}</div>
+            <div class="w-24">{{t `Level`}}</div>
+            <div class="w-32">{{t `Source`}}</div>
+            <div class="flex-1">{{t `Message`}}</div>
         </div>
 
         <!-- Log entries -->
         <div id="logs-container" class="flex-1 overflow-y-auto bg-[#0d1117] font-mono text-[13px] leading-relaxed relative">
             <div id="logs-loading" class="absolute inset-0 flex flex-col items-center justify-center bg-[#0d1117]/80 z-10 hidden">
                  <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-brand-500 mb-4"></div>
-                 <span class="text-gray-400 font-sans text-sm">Searching logs...</span>
+                 <span class="text-gray-400 font-sans text-sm">{{t `Searching logs...`}}</span>
             </div>
             <div id="logs-list" class="flex flex-col min-h-full">
                 <!-- Filled via JS -->
@@ -69,6 +69,7 @@
     </div>
 </div>
 
+{{i18nJS}}
 <script>
     let logSearchTimeout = null;
     let eventSource = null;
@@ -100,14 +101,14 @@
             btn.classList.remove('bg-gray-800', 'text-gray-300', 'border-gray-700');
             badge.className = 'text-xs bg-emerald-500/20 text-emerald-400 px-2 py-0.5 rounded font-mono flex items-center gap-1.5';
             indicator.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-ping';
-            liveText.innerText = 'Live Streaming';
+            liveText.innerText = t('Live Streaming');
             startLiveTail();
         } else {
             btn.classList.remove('bg-emerald-500/20', 'text-emerald-400', 'border-emerald-500/40');
             btn.classList.add('bg-gray-800', 'text-gray-300', 'border-gray-700');
             badge.className = 'text-xs bg-gray-700 text-gray-400 px-2 py-0.5 rounded font-mono flex items-center gap-1.5';
             indicator.className = 'w-2 h-2 rounded-full bg-gray-500';
-            liveText.innerText = 'Static';
+            liveText.innerText = t('Static');
             stopLiveTail();
         }
     }
@@ -234,7 +235,7 @@
                 const list = document.getElementById('logs-list');
                 
                 if (!logs || logs.length === 0) {
-                    list.innerHTML = `<div class="flex-1 flex items-center justify-center text-gray-500 font-sans">No logs found matching your criteria.</div>`;
+                    list.innerHTML = `<div class="flex-1 flex items-center justify-center text-gray-500 font-sans">${t('No logs found matching your criteria.')}</div>`;
                     return;
                 }
 
@@ -271,7 +272,7 @@
             .catch(err => {
                 console.error("Logs Fetch Error:", err);
                 document.getElementById('logs-loading').classList.add('hidden');
-                document.getElementById('logs-list').innerHTML = `<div class="flex-1 flex items-center justify-center text-red-400 font-sans">Failed to fetch logs.</div>`;
+                document.getElementById('logs-list').innerHTML = `<div class="flex-1 flex items-center justify-center text-red-400 font-sans">${t('Failed to fetch logs.')}</div>`;
             });
     }
 

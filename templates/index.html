@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="{{lang}}" class="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="PocketSentry — ultra-lightweight self-hosted error tracker, a drop-in Sentry replacement.">
-    <title>PocketSentry — Drop-in Error Tracker</title>
+    <title>{{t `PocketSentry — Drop-in Error Tracker`}}</title>
+    {{i18nJS}}
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/htmx.org@1.9.10"></script>
     <script src="https://unpkg.com/idiomorph/dist/idiomorph-ext.min.js"></script>
@@ -185,8 +186,8 @@
                         </svg>
                     </div>
                     <div>
-                        <h1 class="text-lg font-semibold tracking-tight text-white">PocketSentry</h1>
-                        <p class="text-xs text-gray-500 -mt-0.5">Drop-in Error Tracker</p>
+                        <h1 class="text-lg font-semibold tracking-tight text-white">{{t `PocketSentry`}}</h1>
+                        <p class="text-xs text-gray-500 -mt-0.5">{{t `Drop-in Error Tracker`}}</p>
                     </div>
                 </div>
 
@@ -196,7 +197,7 @@
                         <span class="pulse-dot absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                         <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
                     </span>
-                    <span>Live</span>
+                    <span>{{t `Live`}}</span>
                 </div>
             </div>
         </div>
@@ -208,23 +209,23 @@
         <!-- Stats bar -->
         <div class="grid grid-cols-1 sm:grid-cols-5 gap-4 mb-8">
             <div class="glass-card rounded-2xl p-5">
-                <p class="text-xs font-medium text-gray-500 uppercase tracking-wider">Status</p>
-                <p class="mt-1 text-2xl font-bold text-emerald-400">Listening</p>
+                <p class="text-xs font-medium text-gray-500 uppercase tracking-wider">{{t `Status`}}</p>
+                <p class="mt-1 text-2xl font-bold text-emerald-400">{{t `Listening`}}</p>
             </div>
             <div class="glass-card rounded-2xl p-5">
-                <p class="text-xs font-medium text-gray-500 uppercase tracking-wider">Endpoint</p>
-                <p class="mt-1 text-xs font-mono text-gray-300 truncate pt-1">/api/{project_id}/...</p>
+                <p class="text-xs font-medium text-gray-500 uppercase tracking-wider">{{t `Endpoint`}}</p>
+                <p class="mt-1 text-xs font-mono text-gray-300 truncate pt-1">{{t `/api/{project_id}/...`}}</p>
             </div>
             <div class="glass-card rounded-2xl p-5">
-                <p class="text-xs font-medium text-gray-500 uppercase tracking-wider">Unresolved Events</p>
-                <p class="mt-1 text-2xl font-bold text-emerald-400">{{.UnresolvedCount}} active</p>
+                <p class="text-xs font-medium text-gray-500 uppercase tracking-wider">{{t `Unresolved Events`}}</p>
+                <p class="mt-1 text-2xl font-bold text-emerald-400">{{.UnresolvedCount}} {{t `active`}}</p>
             </div>
             <div class="glass-card rounded-2xl p-5">
-                <p class="text-xs font-medium text-gray-500 uppercase tracking-wider">Active Webhooks</p>
+                <p class="text-xs font-medium text-gray-500 uppercase tracking-wider">{{t `Active Webhooks`}}</p>
                 <p class="mt-1 text-sm font-mono text-gray-300 truncate pt-1">{{.Webhooks}}</p>
             </div>
             <div class="glass-card rounded-2xl p-5">
-                <p class="text-xs font-medium text-gray-500 uppercase tracking-wider">Retention Policy</p>
+                <p class="text-xs font-medium text-gray-500 uppercase tracking-wider">{{t `Retention Policy`}}</p>
                 <p class="mt-1 text-sm text-gray-300 pt-1">{{.Retention}}</p>
             </div>
         </div>
@@ -233,23 +234,23 @@
         <div class="flex items-center gap-6 mb-6 border-b border-gray-800/80">
             <button onclick="switchTab('errors')" id="tab-errors" class="text-brand-400 font-semibold px-1 py-3 border-b-2 border-brand-400 transition-colors text-sm flex items-center gap-2">
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
-                Errors
+                {{t `Errors`}}
             </button>
             <button onclick="switchTab('performance')" id="tab-performance" class="text-gray-500 hover:text-gray-300 font-medium px-1 py-3 border-b-2 border-transparent transition-colors text-sm flex items-center gap-2">
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
-                Performance
+                {{t `Performance`}}
             </button>
             <button onclick="switchTab('system')" id="tab-system" class="text-gray-500 hover:text-gray-300 font-medium px-1 py-3 border-b-2 border-transparent transition-colors text-sm flex items-center gap-2">
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.25 14.25h13.5m-13.5 0a3 3 0 0 1-3-3m3 3a3 3 0 1 0 0 6h13.5a3 3 0 1 0 0-6m-16.5-3a3 3 0 0 1 3-3h13.5a3 3 0 0 1 3 3m-19.5 0a4.5 4.5 0 0 1 .9-2.7L5.737 5.1a3.375 3.375 0 0 1 2.7-1.35h7.126c1.062 0 2.062.5 2.7 1.35l2.587 3.45a4.5 4.5 0 0 1 .9 2.7m0 0a3 3 0 0 1-3 3m0 3h.008v.008h-.008v-.008Zm0-6h.008v.008h-.008v-.008Zm-3 6h.008v.008h-.008v-.008Zm0-6h.008v.008h-.008v-.008Z"></path></svg>
-                System
+                {{t `System`}}
             </button>
             <button onclick="switchTab('topology')" id="tab-topology" class="text-gray-500 hover:text-gray-300 font-medium px-1 py-3 border-b-2 border-transparent transition-colors text-sm flex items-center gap-2">
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path></svg>
-                Topology
+                {{t `Topology`}}
             </button>
             <button onclick="switchTab('logs')" id="tab-logs" class="text-gray-500 hover:text-gray-300 font-medium px-1 py-3 border-b-2 border-transparent transition-colors text-sm flex items-center gap-2">
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.75 12h16.5m-16.5 3.75h16.5M3.75 19.5h16.5M5.625 4.5h12.75a1.875 1.875 0 0 1 0 3.75H5.625a1.875 1.875 0 0 1 0-3.75Z" /></svg>
-                Logs
+                {{t `Logs`}}
             </button>
         </div>
 
@@ -260,7 +261,7 @@
                 <svg class="w-4 h-4 text-brand-400" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z" />
                 </svg>
-                Error Volume (Last 7 Days)
+                {{t `Error Volume (Last 7 Days)`}}
             </h2>
             <div id="chart" class="h-64"></div>
         </div>
@@ -272,16 +273,16 @@
                     <svg class="w-4 h-4 text-brand-400" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 12h16.5m-16.5 3.75h16.5M3.75 19.5h16.5M5.625 4.5h12.75a1.875 1.875 0 0 1 0 3.75H5.625a1.875 1.875 0 0 1 0-3.75Z" />
                     </svg>
-                    Recent Events
+                    {{t `Recent Events`}}
                 </h2>
                 
                 <form method="GET" action="/api/events/export" class="flex items-center gap-3">
                     <button type="button" onclick="document.getElementById('project-modal').showModal()" class="text-xs px-3 py-1.5 bg-gray-800 text-gray-300 hover:text-white border border-gray-700 hover:border-gray-600 rounded-lg transition-colors flex items-center gap-1.5">
                         <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" /></svg>
-                        New Project
+                        {{t `New Project`}}
                     </button>
                     
-                    <input type="search" id="search-input" name="search" placeholder="Search by message or platform..." 
+                    <input type="search" id="search-input" name="search" placeholder="{{t `Search by message or platform...`}}" 
                            class="bg-gray-800 border border-gray-700 text-gray-300 text-xs rounded-lg focus:ring-brand-500 focus:border-brand-500 block p-2 outline-none w-64"
                            hx-get="/api/events" 
                            hx-trigger="keyup changed delay:300ms, search" 
@@ -289,30 +290,30 @@
                            hx-include="#level-filter, #project-filter, #env-filter">
                     
                     <select id="project-filter" name="project" class="bg-gray-800 border border-gray-700 text-gray-300 text-xs rounded-lg focus:ring-brand-500 focus:border-brand-500 block p-2 outline-none">
-                        <option value="All">All Projects</option>
+                        <option value="All">{{t `All Projects`}}</option>
                         {{range .Projects}}
                         <option value="{{.ID}}">{{.Name}} (ID: {{.ID}})</option>
                         {{end}}
                     </select>
 
                     <select id="env-filter" name="environment" class="bg-gray-800 border border-gray-700 text-gray-300 text-xs rounded-lg focus:ring-brand-500 focus:border-brand-500 block p-2 outline-none">
-                        <option value="All">All Environments</option>
+                        <option value="All">{{t `All Environments`}}</option>
                         {{range .Environments}}
                         <option value="{{.}}">{{.}}</option>
                         {{end}}
                     </select>
 
                     <select id="level-filter" name="level" class="bg-gray-800 border border-gray-700 text-gray-300 text-xs rounded-lg focus:ring-brand-500 focus:border-brand-500 block p-2 outline-none">
-                        <option value="All">All Levels</option>
-                        <option value="error">Error</option>
-                        <option value="warning">Warning</option>
-                        <option value="fatal">Fatal</option>
-                        <option value="info">Info</option>
+                        <option value="All">{{t `All Levels`}}</option>
+                        <option value="error">{{t `Error`}}</option>
+                        <option value="warning">{{t `Warning`}}</option>
+                        <option value="fatal">{{t `Fatal`}}</option>
+                        <option value="info">{{t `Info`}}</option>
                     </select>
 
                     <button type="submit" class="text-xs px-3 py-1.5 bg-brand-600 hover:bg-brand-500 text-white rounded-lg transition-colors flex items-center gap-1.5 shadow-lg shadow-brand-500/20 font-medium">
                         <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" /></svg>
-                        Export CSV
+                        {{t `Export CSV`}}
                     </button>
                 </form>
             </div>
@@ -320,14 +321,14 @@
                 <table class="w-full text-sm text-left table-fixed min-w-[800px]" id="events-table">
                     <thead>
                         <tr class="text-xs uppercase tracking-wider text-gray-500 border-b border-gray-800/40">
-                            <th class="px-6 py-3 font-medium w-40 whitespace-nowrap">Last Seen</th>
-                            <th class="px-6 py-3 font-medium w-24 text-center">Project</th>
-                            <th class="px-6 py-3 font-medium w-28">Platform</th>
-                            <th class="px-6 py-3 font-medium w-24">Level</th>
-                            <th class="px-6 py-3 font-medium w-20">Count</th>
-                            <th class="px-6 py-3 font-medium w-28">Release</th>
-                            <th class="px-6 py-3 font-medium w-full">Message</th>
-                            <th class="px-6 py-3 font-medium text-right w-32">Action</th>
+                            <th class="px-6 py-3 font-medium w-40 whitespace-nowrap">{{t `Last Seen`}}</th>
+                            <th class="px-6 py-3 font-medium w-24 text-center">{{t `Project`}}</th>
+                            <th class="px-6 py-3 font-medium w-28">{{t `Platform`}}</th>
+                            <th class="px-6 py-3 font-medium w-24">{{t `Level`}}</th>
+                            <th class="px-6 py-3 font-medium w-20">{{t `Count`}}</th>
+                            <th class="px-6 py-3 font-medium w-32">{{t `Release`}}</th>
+                            <th class="px-6 py-3 font-medium w-full">{{t `Message`}}</th>
+                            <th class="px-6 py-3 font-medium text-right w-32">{{t `Action`}}</th>
                         </tr>
                     </thead>
                     <tbody
@@ -372,24 +373,24 @@
         <div id="view-system" class="hidden space-y-6">
             <!-- System metrics will be loaded via JS -->
             <div class="grid grid-cols-2 md:grid-cols-4 gap-4" id="system-metrics-grid">
-                <div class="glass-card rounded-xl p-4 text-center"><p class="text-[10px] font-medium text-gray-500 uppercase">DB Size</p><p class="mt-1 text-lg font-bold text-brand-400" id="metric-db-size">—</p></div>
-                <div class="glass-card rounded-xl p-4 text-center"><p class="text-[10px] font-medium text-gray-500 uppercase">Total Events</p><p class="mt-1 text-lg font-bold text-emerald-400" id="metric-total-events">—</p></div>
-                <div class="glass-card rounded-xl p-4 text-center"><p class="text-[10px] font-medium text-gray-500 uppercase">Events/min</p><p class="mt-1 text-lg font-bold text-amber-400" id="metric-events-per-min">—</p></div>
-                <div class="glass-card rounded-xl p-4 text-center"><p class="text-[10px] font-medium text-gray-500 uppercase">Uptime</p><p class="mt-1 text-lg font-bold text-blue-400" id="metric-uptime">—</p></div>
+                <div class="glass-card rounded-xl p-4 text-center"><p class="text-[10px] font-medium text-gray-500 uppercase">{{t `DB Size`}}</p><p class="mt-1 text-lg font-bold text-brand-400" id="metric-db-size">—</p></div>
+                <div class="glass-card rounded-xl p-4 text-center"><p class="text-[10px] font-medium text-gray-500 uppercase">{{t `Total Events`}}</p><p class="mt-1 text-lg font-bold text-emerald-400" id="metric-total-events">—</p></div>
+                <div class="glass-card rounded-xl p-4 text-center"><p class="text-[10px] font-medium text-gray-500 uppercase">{{t `Events/min`}}</p><p class="mt-1 text-lg font-bold text-amber-400" id="metric-events-per-min">—</p></div>
+                <div class="glass-card rounded-xl p-4 text-center"><p class="text-[10px] font-medium text-gray-500 uppercase">{{t `Uptime`}}</p><p class="mt-1 text-lg font-bold text-blue-400" id="metric-uptime">—</p></div>
             </div>
 
             <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-                <div class="glass-card rounded-xl p-4 text-center"><p class="text-[10px] font-medium text-gray-500 uppercase">Unresolved</p><p class="mt-1 text-lg font-bold text-red-400" id="metric-unresolved">—</p></div>
-                <div class="glass-card rounded-xl p-4 text-center"><p class="text-[10px] font-medium text-gray-500 uppercase">Resolved</p><p class="mt-1 text-lg font-bold text-emerald-400" id="metric-resolved">—</p></div>
-                <div class="glass-card rounded-xl p-4 text-center"><p class="text-[10px] font-medium text-gray-500 uppercase">Snoozed</p><p class="mt-1 text-lg font-bold text-amber-400" id="metric-snoozed">—</p></div>
-                <div class="glass-card rounded-xl p-4 text-center"><p class="text-[10px] font-medium text-gray-500 uppercase">Attachments</p><p class="mt-1 text-lg font-bold text-blue-400" id="metric-attachments">—</p></div>
+                <div class="glass-card rounded-xl p-4 text-center"><p class="text-[10px] font-medium text-gray-500 uppercase">{{t `Unresolved`}}</p><p class="mt-1 text-lg font-bold text-red-400" id="metric-unresolved">—</p></div>
+                <div class="glass-card rounded-xl p-4 text-center"><p class="text-[10px] font-medium text-gray-500 uppercase">{{t `Resolved`}}</p><p class="mt-1 text-lg font-bold text-emerald-400" id="metric-resolved">—</p></div>
+                <div class="glass-card rounded-xl p-4 text-center"><p class="text-[10px] font-medium text-gray-500 uppercase">{{t `Snoozed`}}</p><p class="mt-1 text-lg font-bold text-amber-400" id="metric-snoozed">—</p></div>
+                <div class="glass-card rounded-xl p-4 text-center"><p class="text-[10px] font-medium text-gray-500 uppercase">{{t `Attachments`}}</p><p class="mt-1 text-lg font-bold text-blue-400" id="metric-attachments">—</p></div>
             </div>
 
             <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-                <div class="glass-card rounded-xl p-4 text-center"><p class="text-[10px] font-medium text-gray-500 uppercase">Transactions</p><p class="mt-1 text-lg font-bold text-brand-400" id="metric-transactions">—</p></div>
-                <div class="glass-card rounded-xl p-4 text-center"><p class="text-[10px] font-medium text-gray-500 uppercase">Memory</p><p class="mt-1 text-lg font-bold text-pink-400" id="metric-mem">—</p></div>
-                <div class="glass-card rounded-xl p-4 text-center"><p class="text-[10px] font-medium text-gray-500 uppercase">Goroutines</p><p class="mt-1 text-lg font-bold text-cyan-400" id="metric-goroutines">—</p></div>
-                <div class="glass-card rounded-xl p-4 text-center"><p class="text-[10px] font-medium text-gray-500 uppercase">Go Version</p><p class="mt-1 text-lg font-bold text-gray-300" id="metric-go-version">—</p></div>
+                <div class="glass-card rounded-xl p-4 text-center"><p class="text-[10px] font-medium text-gray-500 uppercase">{{t `Transactions`}}</p><p class="mt-1 text-lg font-bold text-brand-400" id="metric-transactions">—</p></div>
+                <div class="glass-card rounded-xl p-4 text-center"><p class="text-[10px] font-medium text-gray-500 uppercase">{{t `Memory`}}</p><p class="mt-1 text-lg font-bold text-pink-400" id="metric-mem">—</p></div>
+                <div class="glass-card rounded-xl p-4 text-center"><p class="text-[10px] font-medium text-gray-500 uppercase">{{t `Goroutines`}}</p><p class="mt-1 text-lg font-bold text-cyan-400" id="metric-goroutines">—</p></div>
+                <div class="glass-card rounded-xl p-4 text-center"><p class="text-[10px] font-medium text-gray-500 uppercase">{{t `Go Version`}}</p><p class="mt-1 text-lg font-bold text-gray-300" id="metric-go-version">—</p></div>
             </div>
 
             <!-- Grouping Rules -->
@@ -397,17 +398,17 @@
                 <div class="flex items-center justify-between mb-4">
                     <h2 class="text-sm font-semibold text-gray-200 flex items-center gap-2">
                         <svg class="w-4 h-4 text-brand-400" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 12h16.5m-16.5 3.75h16.5M3.75 19.5h16.5M5.625 4.5h12.75a1.875 1.875 0 0 1 0 3.75H5.625a1.875 1.875 0 0 1 0-3.75Z" /></svg>
-                        Smart Grouping Rules
+                        {{t `Smart Grouping Rules`}}
                     </h2>
                 </div>
-                <p class="text-xs text-gray-500 mb-4">Regex patterns to normalize error messages before deduplication. Dynamic IDs, hashes, and timestamps will be stripped so similar errors get grouped together.</p>
+                <p class="text-xs text-gray-500 mb-4">{{t `Regex patterns to normalize error messages before deduplication. Dynamic IDs, hashes, and timestamps will be stripped so similar errors get grouped together.`}}</p>
                 
                 <!-- Add rule form -->
                 <form hx-post="/api/grouping-rules" hx-swap="none" class="flex flex-col sm:flex-row gap-2 mb-4">
-                    <input type="text" name="pattern" placeholder="Regex pattern (e.g. [0-9a-f]{8,})" required class="flex-1 bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-xs text-gray-300 placeholder-gray-600 focus:outline-none focus:ring-1 focus:ring-brand-500">
-                    <input type="text" name="replacement" placeholder="Replacement (e.g. <ID>)" class="w-32 bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-xs text-gray-300 placeholder-gray-600 focus:outline-none focus:ring-1 focus:ring-brand-500">
-                    <input type="text" name="description" placeholder="Description" class="w-40 bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-xs text-gray-300 placeholder-gray-600 focus:outline-none focus:ring-1 focus:ring-brand-500">
-                    <button type="submit" class="px-4 py-2 bg-brand-600 hover:bg-brand-500 text-white text-xs font-semibold rounded-lg transition-colors">Add Rule</button>
+                    <input type="text" name="pattern" placeholder="{{t `Regex pattern (e.g. [0-9a-f]{8,})`}}" required class="flex-1 bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-xs text-gray-300 placeholder-gray-600 focus:outline-none focus:ring-1 focus:ring-brand-500">
+                    <input type="text" name="replacement" placeholder="{{t `Replacement (e.g. <ID>)`}}" class="w-32 bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-xs text-gray-300 placeholder-gray-600 focus:outline-none focus:ring-1 focus:ring-brand-500">
+                    <input type="text" name="description" placeholder="{{t `Description`}}" class="w-40 bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-xs text-gray-300 placeholder-gray-600 focus:outline-none focus:ring-1 focus:ring-brand-500">
+                    <button type="submit" class="px-4 py-2 bg-brand-600 hover:bg-brand-500 text-white text-xs font-semibold rounded-lg transition-colors">{{t `Add Rule`}}</button>
                 </form>
 
                 <!-- Existing rules -->
@@ -421,37 +422,37 @@
                 <div class="flex items-center justify-between mb-4">
                     <h2 class="text-sm font-semibold text-gray-200 flex items-center gap-2">
                         <svg class="w-4 h-4 text-brand-400" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0" /></svg>
-                        Smart Alerting Rules
+                        {{t `Smart Alerting Rules`}}
                     </h2>
                 </div>
-                <p class="text-xs text-gray-500 mb-4">Set conditional rules for when to trigger webhook alerts (e.g., notify only if an error happens 10 times in 5 minutes).</p>
+                <p class="text-xs text-gray-500 mb-4">{{t `Set conditional rules for when to trigger webhook alerts (e.g., notify only if an error happens 10 times in 5 minutes).`}}</p>
                 
                 <!-- Add rule form -->
                 <form hx-post="/api/alerting-rules" hx-swap="none" class="flex flex-col gap-3 mb-4">
                     <div class="flex gap-2">
                         <select name="project_id" class="w-32 bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-xs text-gray-300 focus:outline-none focus:ring-1 focus:ring-brand-500">
-                            <option value="1">Project 1</option>
+                            <option value="1">{{t `Project 1`}}</option>
                             <!-- Hardcoded for now since UI doesn't expose easy dynamic select here, ideally populated via JS. Let's make it a text input for project_id to be safe since users might have many projects. -->
                         </select>
-                        <input type="text" name="project_id" placeholder="Proj ID" required class="w-20 bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-xs text-gray-300 placeholder-gray-600 focus:outline-none focus:ring-1 focus:ring-brand-500" title="Project ID">
-                        <input type="text" name="environment" placeholder="Env (optional)" class="w-28 bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-xs text-gray-300 placeholder-gray-600 focus:outline-none focus:ring-1 focus:ring-brand-500">
+                        <input type="text" name="project_id" placeholder="{{t `Proj ID`}}" required class="w-20 bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-xs text-gray-300 placeholder-gray-600 focus:outline-none focus:ring-1 focus:ring-brand-500" title="{{t `Project ID`}}">
+                        <input type="text" name="environment" placeholder="{{t `Env (optional)`}}" class="w-28 bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-xs text-gray-300 placeholder-gray-600 focus:outline-none focus:ring-1 focus:ring-brand-500">
                         <div class="flex items-center gap-1 text-xs text-gray-400">
-                            Count > <input type="number" name="min_count" value="10" min="1" class="w-16 bg-gray-800 border border-gray-700 rounded-lg px-2 py-1 focus:outline-none focus:ring-1 focus:ring-brand-500">
+                            {{t `Count >`}} <input type="number" name="min_count" value="10" min="1" class="w-16 bg-gray-800 border border-gray-700 rounded-lg px-2 py-1 focus:outline-none focus:ring-1 focus:ring-brand-500">
                         </div>
                         <div class="flex items-center gap-1 text-xs text-gray-400">
-                            in <input type="number" name="time_window_minutes" value="5" min="0" class="w-16 bg-gray-800 border border-gray-700 rounded-lg px-2 py-1 focus:outline-none focus:ring-1 focus:ring-brand-500"> mins
+                            {{t `in`}} <input type="number" name="time_window_minutes" value="5" min="0" class="w-16 bg-gray-800 border border-gray-700 rounded-lg px-2 py-1 focus:outline-none focus:ring-1 focus:ring-brand-500"> {{t `mins`}}
                         </div>
                     </div>
                     <div class="flex gap-2">
-                        <input type="text" name="target_discord" placeholder="Discord Webhook URL" class="flex-1 bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-xs text-gray-300 placeholder-gray-600 focus:outline-none focus:ring-1 focus:ring-brand-500">
-                        <input type="text" name="target_telegram_token" placeholder="TG Bot Token" class="w-32 bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-xs text-gray-300 placeholder-gray-600 focus:outline-none focus:ring-1 focus:ring-brand-500">
-                        <input type="text" name="target_telegram_chat_id" placeholder="TG Chat ID" class="w-32 bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-xs text-gray-300 placeholder-gray-600 focus:outline-none focus:ring-1 focus:ring-brand-500">
-                        <button type="submit" class="px-4 py-2 bg-brand-600 hover:bg-brand-500 text-white text-xs font-semibold rounded-lg transition-colors">Add Rule</button>
+                        <input type="text" name="target_discord" placeholder="{{t `Discord Webhook URL`}}" class="flex-1 bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-xs text-gray-300 placeholder-gray-600 focus:outline-none focus:ring-1 focus:ring-brand-500">
+                        <input type="text" name="target_telegram_token" placeholder="{{t `TG Bot Token`}}" class="w-32 bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-xs text-gray-300 placeholder-gray-600 focus:outline-none focus:ring-1 focus:ring-brand-500">
+                        <input type="text" name="target_telegram_chat_id" placeholder="{{t `TG Chat ID`}}" class="w-32 bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-xs text-gray-300 placeholder-gray-600 focus:outline-none focus:ring-1 focus:ring-brand-500">
+                        <button type="submit" class="px-4 py-2 bg-brand-600 hover:bg-brand-500 text-white text-xs font-semibold rounded-lg transition-colors">{{t `Add Rule`}}</button>
                     </div>
                 </form>
 
                 <div class="flex gap-2 mb-3">
-                    <input type="text" id="alert-rule-project-filter" placeholder="Filter by Project ID (e.g. 1)" value="1" class="w-48 bg-gray-800 border border-gray-700 rounded-lg px-3 py-1.5 text-xs text-gray-300 focus:outline-none focus:ring-1 focus:ring-brand-500" onchange="loadAlertingRules()">
+                    <input type="text" id="alert-rule-project-filter" placeholder="{{t `Filter by Project ID (e.g. 1)`}}" value="1" class="w-48 bg-gray-800 border border-gray-700 rounded-lg px-3 py-1.5 text-xs text-gray-300 focus:outline-none focus:ring-1 focus:ring-brand-500" onchange="loadAlertingRules()">
                 </div>
 
                 <!-- Existing rules -->
@@ -465,14 +466,14 @@
     <!-- Footer -->
     <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 mt-4">
         <p class="text-center text-xs text-gray-700">
-            PocketSentry &mdash; open-source, self-hosted, ultra-lightweight error tracker.
+            PocketSentry &mdash; {{t `open-source, self-hosted, ultra-lightweight error tracker.`}}
         </p>
     </footer>
 
     <!-- Project Creation Modal -->
     <dialog id="project-modal" class="liquid-glass-modal text-gray-100 rounded-2xl p-6 w-full max-w-md">
         <div class="flex items-center justify-between mb-4">
-            <h3 class="text-lg font-semibold">Manage Projects</h3>
+            <h3 class="text-lg font-semibold">{{t `Manage Projects`}}</h3>
             <button onclick="closeProjectModal()" class="text-gray-500 hover:text-white">
                 <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
             </button>
@@ -488,17 +489,17 @@
                             <span class="text-xs text-gray-500">ID: {{.ID}}</span>
                         </div>
                         <div class="flex items-center gap-1.5">
-                            <button type="button" onclick="toggleProjectSettings('{{.ID}}')" class="p-1.5 text-gray-400 hover:text-white hover:bg-gray-700/50 rounded-md transition-colors" title="Project Webhooks">
+                            <button type="button" onclick="toggleProjectSettings('{{.ID}}')" class="p-1.5 text-gray-400 hover:text-white hover:bg-gray-700/50 rounded-md transition-colors" title="{{t `Project Webhooks`}}">
                                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 0 1 1.37.49l1.296 2.247a1.125 1.125 0 0 1-.26 1.43l-1.003.828c-.293.241-.438.613-.43.992a7.723 7.723 0 0 1 0 .255c-.008.378.137.75.43.991l1.004.827c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 0 1-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.47 6.47 0 0 1-.22.128c-.331.183-.581.495-.644.869l-.213 1.281c-.09.543-.56.94-1.11.94h-2.594c-.55 0-1.019-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 0 1-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 0 1-1.369-.49l-1.297-2.247a1.125 1.125 0 0 1 .26-1.43l1.004-.827c.292-.24.437-.613.43-.991a6.932 6.932 0 0 1 0-.255c.007-.38-.138-.751-.43-.992l-1.004-.827a1.125 1.125 0 0 1-.26-1.43l1.297-2.247a1.125 1.125 0 0 1 1.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.086.22-.128.332-.183.582-.495.644-.869l.214-1.28Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" /></svg>
                             </button>
                             {{if ne .ID "1"}}
-                            <form action="/api/projects/delete/{{.ID}}" method="POST" onsubmit="return confirm('Delete this project and ALL its events forever?');" class="inline">
-                                <button type="submit" class="p-1.5 text-gray-500 hover:text-red-400 hover:bg-red-400/10 rounded-md transition-colors" title="Delete Project">
+                            <form action="/api/projects/delete/{{.ID}}" method="POST" onsubmit="return confirm('{{t `Delete this project and ALL its events forever?`}}');" class="inline">
+                                <button type="submit" class="p-1.5 text-gray-500 hover:text-red-400 hover:bg-red-400/10 rounded-md transition-colors" title="{{t `Delete Project`}}">
                                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
                                 </button>
                             </form>
                             {{else}}
-                            <span class="text-[10px] text-gray-500 uppercase px-2 font-semibold tracking-wider">Default</span>
+                            <span class="text-[10px] text-gray-500 uppercase px-2 font-semibold tracking-wider">{{t `Default`}}</span>
                             {{end}}
                         </div>
                     </div>
@@ -506,19 +507,19 @@
                     <div id="project-settings-{{.ID}}" class="hidden mt-3 pt-3 border-t border-gray-700/40 space-y-2">
                         <form action="/api/projects/update/{{.ID}}" method="POST" class="space-y-3">
                             <div>
-                                <label class="block text-[11px] font-medium text-gray-400 mb-1">Telegram Bot Token (override)</label>
-                                <input type="password" name="tg_token" value="{{.TGToken}}" placeholder="e.g. 123456:ABC-DEF..." class="w-full bg-gray-900 border border-gray-700 text-gray-300 text-xs rounded p-2 outline-none focus:border-brand-500">
+                                <label class="block text-[11px] font-medium text-gray-400 mb-1">{{t `Telegram Bot Token (override)`}}</label>
+                                <input type="password" name="tg_token" value="{{.TGToken}}" placeholder="{{t `e.g. 123456:ABC-DEF...`}}" class="w-full bg-gray-900 border border-gray-700 text-gray-300 text-xs rounded p-2 outline-none focus:border-brand-500">
                             </div>
                             <div>
-                                <label class="block text-[11px] font-medium text-gray-400 mb-1">Telegram Chat ID (override)</label>
+                                <label class="block text-[11px] font-medium text-gray-400 mb-1">{{t `Telegram Chat ID (override)`}}</label>
                                 <input type="text" name="tg_chat_id" value="{{.TGChatID}}" placeholder="e.g. -10012345678" class="w-full bg-gray-900 border border-gray-700 text-gray-300 text-xs rounded p-2 outline-none focus:border-brand-500">
                             </div>
                             <div>
-                                <label class="block text-[11px] font-medium text-gray-400 mb-1">Discord Webhook (override)</label>
-                                <input type="password" name="discord_webhook" value="{{.DiscordWebhook}}" placeholder="e.g. https://discord.com/api/webhooks/..." class="w-full bg-gray-900 border border-gray-700 text-gray-300 text-xs rounded p-2 outline-none focus:border-brand-500">
+                                <label class="block text-[11px] font-medium text-gray-400 mb-1">{{t `Discord Webhook (override)`}}</label>
+                                <input type="password" name="discord_webhook" value="{{.DiscordWebhook}}" placeholder="{{t `e.g. https://discord.com/api/webhooks/...`}}" class="w-full bg-gray-900 border border-gray-700 text-gray-300 text-xs rounded p-2 outline-none focus:border-brand-500">
                             </div>
                             <button type="submit" class="w-full text-xs bg-brand-600 hover:bg-brand-500 text-white rounded py-2 font-semibold transition-colors shadow-lg shadow-brand-500/20">
-                                Save Webhooks
+                                {{t `Save Webhooks`}}
                             </button>
                         </form>
                     </div>
@@ -528,10 +529,10 @@
         </div>
 
         <div class="border-t border-gray-800 pt-5">
-            <h4 class="text-sm font-medium text-gray-400 mb-3">Create New Project</h4>
+            <h4 class="text-sm font-medium text-gray-400 mb-3">{{t `Create New Project`}}</h4>
             <form action="/api/projects" method="POST" class="flex gap-2">
-                <input type="text" name="name" placeholder="e.g. Frontend App" class="bg-gray-800 border border-gray-700 text-gray-300 text-sm rounded-lg focus:ring-brand-500 focus:border-brand-500 block w-full p-2.5 outline-none" required>
-                <button type="submit" class="px-4 py-2 text-sm bg-brand-600 hover:bg-brand-500 rounded-lg text-white font-medium transition-colors whitespace-nowrap">Create</button>
+                <input type="text" name="name" placeholder="{{t `e.g. Frontend App`}}" class="bg-gray-800 border border-gray-700 text-gray-300 text-sm rounded-lg focus:ring-brand-500 focus:border-brand-500 block w-full p-2.5 outline-none" required>
+                <button type="submit" class="px-4 py-2 text-sm bg-brand-600 hover:bg-brand-500 rounded-lg text-white font-medium transition-colors whitespace-nowrap">{{t `Create`}}</button>
             </form>
         </div>
     </dialog>
@@ -554,7 +555,7 @@
                             fontFamily: 'inherit',
                             animations: { enabled: true }
                         },
-                        series: [{ name: 'Errors', data: counts }],
+                        series: [{ name: t('Errors'), data: counts }],
                         xaxis: {
                             categories: dates,
                             labels: { style: { colors: '#9ca3af' } },
@@ -652,7 +653,7 @@
                 .then(rules => {
                     const list = document.getElementById('grouping-rules-list');
                     if (!rules || rules.length === 0) {
-                        list.innerHTML = '<p class="text-xs text-gray-600 text-center py-4">No grouping rules configured yet. Add one above.</p>';
+                        list.innerHTML = '<p class="text-xs text-gray-600 text-center py-4">' + t('No grouping rules configured yet. Add one above.') + '</p>';
                         return;
                     }
                     list.innerHTML = rules.map(r => `
@@ -660,7 +661,7 @@
                             <div class="flex items-center gap-3 min-w-0">
                                 <code class="text-xs text-brand-300 font-mono truncate">${r.pattern}</code>
                                 <span class="text-[10px] text-gray-600">→</span>
-                                <code class="text-xs text-emerald-400 font-mono">${r.replacement || '(empty)'}</code>
+                                <code class="text-xs text-emerald-400 font-mono">${r.replacement || t('(empty)')}</code>
                                 ${r.description ? `<span class="text-[10px] text-gray-500 truncate">— ${r.description}</span>` : ''}
                             </div>
                             <button hx-post="/api/grouping-rules/delete/${r.id}" hx-swap="none" class="text-gray-600 hover:text-red-400 transition-colors p-1">
@@ -680,15 +681,15 @@
                 .then(rules => {
                     const list = document.getElementById('alerting-rules-list');
                     if (!rules || rules.length === 0) {
-                        list.innerHTML = '<p class="text-xs text-gray-600 text-center py-4">No alerting rules for this project.</p>';
+                        list.innerHTML = '<p class="text-xs text-gray-600 text-center py-4">' + t('No alerting rules for this project.') + '</p>';
                         return;
                     }
                     list.innerHTML = rules.map(r => `
                         <div class="flex items-center justify-between bg-gray-800/50 border border-gray-700/50 rounded-lg px-4 py-2.5">
                             <div class="flex items-center gap-3 min-w-0">
-                                <span class="text-xs text-gray-300 font-semibold">Proj: ${r.project_id}</span>
+                                <span class="text-xs text-gray-300 font-semibold">${t('Proj: %s', r.project_id)}</span>
                                 ${r.environment ? `<span class="px-2 py-0.5 rounded text-[10px] font-medium bg-brand-900/50 text-brand-400 border border-brand-800/50">${r.environment}</span>` : ''}
-                                <span class="text-xs text-gray-400">Trigger if count &gt; <strong class="text-emerald-400">${r.min_count}</strong> in <strong class="text-amber-400">${r.time_window_minutes}m</strong></span>
+                                <span class="text-xs text-gray-400">${t('Trigger if count &gt;')} <strong class="text-emerald-400">${r.min_count}</strong> ${t('in')} <strong class="text-amber-400">${r.time_window_minutes}m</strong></span>
                                 <div class="flex gap-1 ml-2">
                                     ${r.target_discord ? `<span class="px-1.5 py-0.5 rounded text-[10px] bg-indigo-900/30 text-indigo-400 border border-indigo-800/50">Discord</span>` : ''}
                                     ${r.target_telegram_token ? `<span class="px-1.5 py-0.5 rounded text-[10px] bg-blue-900/30 text-blue-400 border border-blue-800/50">Telegram</span>` : ''}

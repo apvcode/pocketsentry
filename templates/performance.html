@@ -1,13 +1,13 @@
 <div class="space-y-6 animate-fade-in pb-12">
     <div class="flex items-center justify-between">
-        <h2 class="text-xl font-bold text-white">Performance Monitoring</h2>
-        <span class="text-xs text-brand-400 bg-brand-500/10 border border-brand-500/20 px-2 py-1 rounded">Slowest Transactions (Top 50)</span>
+        <h2 class="text-xl font-bold text-white">{{t `Performance Monitoring`}}</h2>
+        <span class="text-xs text-brand-400 bg-brand-500/10 border border-brand-500/20 px-2 py-1 rounded">{{t `Slowest Transactions (Top 50)`}}</span>
     </div>
 
     <!-- Stats summary (optional nice touch) -->
     <div class="grid grid-cols-1 gap-4 mb-6">
         <div class="bg-gray-800/80 border border-gray-700/50 rounded-xl p-4 shadow-xl">
-            <h3 class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">24h Latency Percentiles (p50, p90, p99)</h3>
+            <h3 class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">{{t `24h Latency Percentiles (p50, p90, p99)`}}</h3>
             <div id="latency-chart" class="w-full h-[250px]"></div>
         </div>
     </div>
@@ -18,10 +18,10 @@
             <table class="w-full text-left text-sm text-gray-400">
                 <thead class="text-xs text-gray-500 bg-gray-900/50 uppercase border-b border-gray-700/50">
                     <tr>
-                        <th class="px-6 py-4 font-semibold">Transaction Name</th>
-                        <th class="px-6 py-4 font-semibold w-32">Count</th>
-                        <th class="px-6 py-4 font-semibold w-40">Avg Duration</th>
-                        <th class="px-6 py-4 font-semibold w-40">Max Duration</th>
+                        <th class="px-6 py-4 font-semibold">{{t `Transaction Name`}}</th>
+                        <th class="px-6 py-4 font-semibold w-32">{{t `Count`}}</th>
+                        <th class="px-6 py-4 font-semibold w-40">{{t `Avg Duration`}}</th>
+                        <th class="px-6 py-4 font-semibold w-40">{{t `Max Duration`}}</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-gray-700/50">
@@ -49,8 +49,8 @@
                     <tr>
                         <td colspan="4" class="px-6 py-12 text-center text-gray-500 bg-gray-800/30">
                             <svg class="w-12 h-12 mx-auto mb-3 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
-                            <p class="text-lg font-medium text-gray-400">No transactions recorded yet</p>
-                            <p class="text-sm mt-1">Configure your Sentry SDK to send performance traces (set tracesSampleRate).</p>
+                            <p class="text-lg font-medium text-gray-400">{{t `No transactions recorded yet`}}</p>
+                            <p class="text-sm mt-1">{{t `Configure your Sentry SDK to send performance traces (set tracesSampleRate).`}}</p>
                         </td>
                     </tr>
                     {{end}}
@@ -61,13 +61,14 @@
     </div>
 </div>
 
+{{i18nJS}}
 <script>
     (function() {
         fetch('/api/performance/analytics')
             .then(res => res.json())
             .then(data => {
                 if (!data || data.length === 0) {
-                    document.getElementById('latency-chart').innerHTML = '<div class="flex items-center justify-center h-full text-gray-500 text-sm">No transaction data available</div>';
+                    document.getElementById('latency-chart').innerHTML = '<div class="flex items-center justify-center h-full text-gray-500 text-sm">' + t('No transaction data available') + '</div>';
                     return;
                 }
 
@@ -89,10 +90,7 @@
                     dataLabels: { enabled: false },
                     stroke: { curve: 'smooth', width: 2 },
                     xaxis: {
-                        categories: data.map(d => {
-                            const date = new Date(d.bucket);
-                            return date.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
-                        }),
+                        categories: data.map(d => d.label),
                         labels: { style: { colors: '#9ca3af' } },
                         axisBorder: { show: false },
                         axisTicks: { show: false }

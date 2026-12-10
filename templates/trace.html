@@ -3,7 +3,7 @@
         <div>
             <h2 class="text-xl font-bold text-white flex items-center gap-2">
                 <svg class="w-5 h-5 text-brand-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
-                Trace View
+                {{t `Trace View`}}
             </h2>
             <p class="text-xs font-mono text-gray-500 mt-1 break-all">{{.Name}} <span class="ml-2 text-gray-600">ID: {{.ID}}</span></p>
         </div>
@@ -13,7 +13,7 @@
     </div>
 
     <div class="mb-4 flex items-center justify-between text-sm">
-        <span class="text-gray-400">Total Duration:</span>
+        <span class="text-gray-400">{{t `Total Duration:`}}</span>
         <span class="text-white font-bold">{{printf "%.2f" .DurationMs}} ms</span>
     </div>
 
@@ -28,7 +28,7 @@
             <!-- Root Transaction -->
             <div class="flex items-center text-xs group relative">
                 <div class="w-48 flex-shrink-0 text-gray-400 truncate pr-4 font-mono" title="{{.Name}}">
-                    <span class="text-brand-400 mr-1">tx</span> {{.Name}}
+                    <span class="text-brand-400 mr-1">{{t `tx`}}</span> {{.Name}}
                 </div>
                 <div class="flex-grow relative h-6 rounded bg-gray-800/50">
                     <div class="absolute top-1 bottom-1 bg-brand-500 rounded text-[9px] text-white flex items-center px-1 overflow-hidden transition-all shadow-[0_0_10px_rgba(var(--color-brand-500),0.3)]" style="left: 0%; width: 100%;">
@@ -62,7 +62,7 @@
             </div>
             {{else}}
             <div class="text-center py-8 text-gray-500">
-                <p>No spans recorded for this transaction.</p>
+                <p>{{t `No spans recorded for this transaction.`}}</p>
             </div>
             {{end}}
         </div>
