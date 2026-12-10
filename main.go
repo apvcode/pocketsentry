@@ -33,6 +33,7 @@ import (
 	"github.com/pocketsentry/pocketsentry/ebpf"
 	"github.com/pocketsentry/pocketsentry/internal/container"
 	"github.com/pocketsentry/pocketsentry/internal/helpers"
+	"github.com/pocketsentry/pocketsentry/internal/i18n"
 	"github.com/pocketsentry/pocketsentry/internal/middleware"
 	"github.com/pocketsentry/pocketsentry/internal/models"
 	"github.com/pocketsentry/pocketsentry/internal/notify"
@@ -55,19 +56,40 @@ var (
 	tmplDetail *template.Template
 )
 
+// templateFuncs exposes the i18n helpers to every template.
+func templateFuncs() template.FuncMap {
+	return template.FuncMap{
+		"t":    i18n.T,
+		"lang": i18n.Language,
+		// i18nJS injects the active catalog plus a t() helper for the
+		// client-side scripts. Extra arguments replace "%s" in order.
+		"i18nJS": func() template.HTML {
+			return template.HTML(`<script>window.PS_I18N=` + i18n.CatalogJSON() +
+				`;function t(s){var o=(window.PS_I18N&&window.PS_I18N[s])||s;for(var i=1;i<arguments.length;i++){o=o.replace('%s',arguments[i]);}return o;}</script>`)
+		},
+	}
+}
+
+// parseTemplate parses an embedded template with the i18n helpers registered,
+// falling back to the on-disk copy when the embedded one cannot be parsed.
+func parseTemplate(name string) (*template.Template, error) {
+	tmpl, err := template.New(name).Funcs(templateFuncs()).ParseFS(templateFS, "templates/"+name)
+	if err != nil {
+		tmpl, err = template.New(name).Funcs(templateFuncs()).ParseFiles(filepath.Join("templates", name))
+	}
+	return tmpl, err
+}
+
 // initTemplates parses the embedded templates once at startup.
 func initTemplates() error {
 	var err error
-	tmplIndex, err = template.ParseFS(templateFS, "templates/index.html")
-	if err != nil {
+	if tmplIndex, err = parseTemplate("index.html"); err != nil {
 		return fmt.Errorf("parse index.html: %w", err)
 	}
-	tmplRows, err = template.ParseFS(templateFS, "templates/rows.html")
-	if err != nil {
+	if tmplRows, err = parseTemplate("rows.html"); err != nil {
 		return fmt.Errorf("parse rows.html: %w", err)
 	}
-	tmplDetail, err = template.ParseFS(templateFS, "templates/detail.html")
-	if err != nil {
+	if tmplDetail, err = parseTemplate("detail.html"); err != nil {
 		return fmt.Errorf("parse detail.html: %w", err)
 	}
 	return nil
@@ -1237,13 +1259,10 @@ func performanceHandler(w http.ResponseWriter, r *http.Request) {
 		log.Printf("query transaction groups error: %v", err)
 	}
 
-	tmpl, err := template.ParseFS(templateFS, "templates/performance.html")
+	tmpl, err := parseTemplate("performance.html")
 	if err != nil {
-		tmpl, err = template.ParseFiles(filepath.Join("templates", "performance.html"))
-		if err != nil {
-			http.Error(w, err.Error(), http.StatusInternalServerError)
-			return
-		}
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
 	}
 	_ = tmpl.Execute(w, map[string]interface{}{
 		"Groups": groups,
@@ -1386,13 +1405,10 @@ func traceHandler(w http.ResponseWriter, r *http.Request) {
 		})
 	}
 
-	tmpl, err := template.ParseFS(templateFS, "templates/trace.html")
+	tmpl, err := parseTemplate("trace.html")
 	if err != nil {
-		tmpl, err = template.ParseFiles(filepath.Join("templates", "trace.html"))
-		if err != nil {
-			http.Error(w, err.Error(), http.StatusInternalServerError)
-			return
-		}
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
 	}
 
 	_ = tmpl.Execute(w, map[string]interface{}{
@@ -1718,13 +1734,10 @@ func topologyHandler(w http.ResponseWriter, r *http.Request) {
 // topologyViewHandler renders the topology tab content.
 func topologyViewHandler(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
-	tmpl, err := template.ParseFS(templateFS, "templates/topology.html")
+	tmpl, err := parseTemplate("topology.html")
 	if err != nil {
-		tmpl, err = template.ParseFiles(filepath.Join("templates", "topology.html"))
-		if err != nil {
-			http.Error(w, err.Error(), http.StatusInternalServerError)
-			return
-		}
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
 	}
 	_ = tmpl.Execute(w, nil)
 }
@@ -2423,13 +2436,10 @@ func logsQueryHandler(w http.ResponseWriter, r *http.Request) {
 // logsViewHandler renders the logs tab content.
 func logsViewHandler(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
-	tmpl, err := template.ParseFS(templateFS, "templates/logs.html")
+	tmpl, err := parseTemplate("logs.html")
 	if err != nil {
-		tmpl, err = template.ParseFiles(filepath.Join("templates", "logs.html"))
-		if err != nil {
-			http.Error(w, err.Error(), http.StatusInternalServerError)
-			return
-		}
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
 	}
 	_ = tmpl.Execute(w, nil)
 }
@@ -3038,6 +3048,7 @@ func main() {
 	flagTgChatID := flag.String("tg-chat-id", "", "Telegram Chat ID for error notifications")
 	flagEnableEBPF := flag.Bool("enable-ebpf", false, "Enable the eBPF agent for zero-config HTTP 500 tracing (requires root)")
 	displayTZ := flag.String("display-timezone", "", "Timezone used to render dashboard timestamps (IANA name, e.g. Asia/Shanghai; empty = server timezone)")
+	uiLang := flag.String("ui-language", "", "Dashboard UI language (e.g. zh, en; empty = server language, unsupported = English)")
 	flag.Parse()
 
 	if *versionFlag || *versionFlagShort {
@@ -3062,6 +3073,10 @@ func main() {
 	if err := helpers.SetDisplayTimezone(*displayTZ); err != nil {
 		log.Fatalf("Invalid display timezone: %v", err)
 	}
+	if envLang := os.Getenv("POCKETSENTRY_UI_LANG"); envLang != "" && !isFlagPassed("ui-language") {
+		*uiLang = envLang
+	}
+	i18n.SetLanguage(*uiLang)
 
 	middleware.AdminUser = *flagUser
 	middleware.AdminPass = *flagPass

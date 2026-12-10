@@ -1,21 +1,21 @@
 <div class="space-y-6 animate-fade-in pb-12">
     <div class="flex items-center justify-between">
         <div>
-            <h2 class="text-xl font-bold text-white">Network Topology Map <span class="text-xs bg-brand-500/20 text-brand-400 px-2 py-1 ml-2 rounded font-mono">eBPF</span></h2>
-            <p class="text-sm text-gray-400 mt-1">Real-time interaction graph. Docker containers and K8s pods are auto-detected.</p>
+            <h2 class="text-xl font-bold text-white">{{t `Network Topology Map`}} <span class="text-xs bg-brand-500/20 text-brand-400 px-2 py-1 ml-2 rounded font-mono">{{t `eBPF`}}</span></h2>
+            <p class="text-sm text-gray-400 mt-1">{{t `Real-time interaction graph. Docker containers and K8s pods are auto-detected.`}}</p>
         </div>
         <button onclick="document.body.dispatchEvent(new Event('loadTopology'))" class="text-sm bg-gray-800 hover:bg-gray-700 text-white px-3 py-1.5 rounded transition-colors flex items-center gap-2">
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
-            Refresh
+            {{t `Refresh`}}
         </button>
     </div>
 
     <!-- Legend -->
     <div class="flex items-center gap-6 text-xs text-gray-400">
-        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span> Process</span>
-        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-blue-500 inline-block"></span> 🐳 Docker Container</span>
-        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-purple-500 inline-block"></span> ☸ Kubernetes Pod</span>
-        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-amber-500 inline-block"></span> External / IP</span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span> {{t `Process`}}</span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-blue-500 inline-block"></span> {{t `🐳 Docker Container`}}</span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-purple-500 inline-block"></span> {{t `☸ Kubernetes Pod`}}</span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-amber-500 inline-block"></span> {{t `External / IP`}}</span>
     </div>
 
     <div class="glass-card rounded-2xl border border-gray-700/50 shadow-xl overflow-hidden relative" style="height: 600px;">
@@ -23,6 +23,7 @@
     </div>
 </div>
 
+{{i18nJS}}
 <script src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
 <script>
     (function() {
@@ -30,7 +31,7 @@
             .then(res => res.json())
             .then(edgesData => {
                 if (!edgesData || edgesData.length === 0) {
-                    document.getElementById('topology-graph').innerHTML = '<div class="flex items-center justify-center h-full text-gray-500">No network data captured yet. Ensure eBPF is enabled.</div>';
+                    document.getElementById('topology-graph').innerHTML = '<div class="flex items-center justify-center h-full text-gray-500">' + t('No network data captured yet. Ensure eBPF is enabled.') + '</div>';
                     return;
                 }
 
@@ -58,7 +59,7 @@
                         from: e.source,
                         to: targetId,
                         value: e.count,
-                        title: `${e.count} connections`,
+                        title: t('%s connections', e.count),
                         arrows: 'to',
                         color: { color: '#3b82f6', opacity: 0.6 }
                     });
@@ -107,7 +108,7 @@
             })
             .catch(err => {
                 console.error("Topology Error:", err);
-                document.getElementById('topology-graph').innerHTML = '<div class="flex items-center justify-center h-full text-red-500">Failed to load topology graph</div>';
+                document.getElementById('topology-graph').innerHTML = '<div class="flex items-center justify-center h-full text-red-500">' + t('Failed to load topology graph') + '</div>';
             });
     })();
 </script>
