@@ -838,7 +838,7 @@ func queryEventByID(id string) (*models.EventDetail, error) {
 	}
 
 	var detail models.RawPayloadDetail
-	if json.Unmarshal([]byte(rawPayload), &detail) == nil {
+	if json.Unmarshal(sentry.NormalizeEventJSON([]byte(rawPayload)), &detail) == nil {
 		ev.OS = extractContextField(detail.Contexts, "os", "name", "version")
 		ev.Browser = extractContextField(detail.Contexts, "browser", "name", "version")
 		ev.Runtime = extractContextField(detail.Contexts, "runtime", "name", "version")
